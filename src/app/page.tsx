@@ -38,7 +38,7 @@ export default function Home() {
           <h1 className="text-2xl font-bold font-headline">MicroGigPath</h1>
         </div>
         <nav>
-          <Link href="/onboarding">
+          <Link href="/login">
             <Button>
               Get Started <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
@@ -54,7 +54,7 @@ export default function Home() {
             MicroGigPath connects you with real open-source projects, turning them into small, manageable tasks that build your skills and your resume.
           </p>
           <div className="mt-8">
-            <Link href="/onboarding">
+            <Link href="/login">
               <Button size="lg">
                 Find Your Path <ArrowRight className="ml-2 h-5 w-5" />
               </Button>

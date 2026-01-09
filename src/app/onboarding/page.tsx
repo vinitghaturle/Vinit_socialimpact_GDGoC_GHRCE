@@ -13,6 +13,8 @@ import { useRouter } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useUser } from '@/firebase';
+import React from 'react';
 
 const formSchema = z.object({
   background: z.string().min(10, "Please describe your background."),
@@ -25,6 +27,14 @@ export default function OnboardingPage() {
   const { toast } = useToast();
   const router = useRouter();
   const onboardingImage = PlaceHolderImages.find(p => p.id === 'onboarding');
+  const { user, isUserLoading } = useUser();
+
+  React.useEffect(() => {
+    if (!isUserLoading && !user) {
+      router.push('/login');
+    }
+  }, [isUserLoading, user, router]);
+
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
