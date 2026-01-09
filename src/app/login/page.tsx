@@ -1,13 +1,13 @@
 
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Github, Loader2 } from 'lucide-react';
 import { useAuth, useUser } from '@/firebase';
-import { signInWithGoogle, signInWithGitHub } from '@/firebase/auth';
+import { signInWithGoogle, signInWithGitHub, handleRedirectResult } from '@/firebase/auth';
 import Image from 'next/image';
 
 function GoogleIcon() {
@@ -20,6 +20,18 @@ export default function LoginPage() {
   const auth = useAuth();
   const { user, isUserLoading } = useUser();
   const router = useRouter();
+  const [isSigningIn, setIsSigningIn] = useState(true);
+
+  useEffect(() => {
+    handleRedirectResult(auth, (error) => {
+        if (error) {
+            console.error('Redirect Sign-In Error:', error);
+        }
+        // Redirect will be handled by the other effect
+    }).finally(() => {
+        setIsSigningIn(false);
+    });
+  }, [auth]);
 
   useEffect(() => {
     if (!isUserLoading && user) {
@@ -28,22 +40,26 @@ export default function LoginPage() {
   }, [user, isUserLoading, router]);
 
   const handleGoogleSignIn = async () => {
+    setIsSigningIn(true);
     try {
       await signInWithGoogle(auth);
     } catch (error) {
       console.error('Google Sign-In Error:', error);
+      setIsSigningIn(false);
     }
   };
 
   const handleGitHubSignIn = async () => {
+    setIsSigningIn(true);
     try {
       await signInWithGitHub(auth);
     } catch (error) {
       console.error('GitHub Sign-In Error:', error);
+      setIsSigningIn(false);
     }
   };
   
-  if (isUserLoading || user) {
+  if (isUserLoading || user || isSigningIn) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <Loader2 className="h-16 w-16 animate-spin" />
