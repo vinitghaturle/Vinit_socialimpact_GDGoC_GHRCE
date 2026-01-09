@@ -20,20 +20,26 @@ export default function LoginPage() {
   const auth = useAuth();
   const { user, isUserLoading } = useUser();
   const router = useRouter();
-  const [isSigningIn, setIsSigningIn] = useState(true);
+  const [isSigningIn, setIsSigningIn] = useState(true); // Start as true to handle redirect
 
   useEffect(() => {
+    // This effect runs on component mount to check for a redirect result.
     handleRedirectResult(auth, (error) => {
         if (error) {
             console.error('Redirect Sign-In Error:', error);
         }
-        // Redirect will be handled by the other effect
+        // If successful, the user state will be updated by the onAuthStateChanged listener,
+        // which will trigger the second useEffect.
     }).finally(() => {
+        // Whether there was a redirect or not, we can stop the main loading spinner.
+        // If a user is logged in, the second effect will handle the redirect to dashboard.
+        // If not, the login buttons will be shown.
         setIsSigningIn(false);
     });
   }, [auth]);
 
   useEffect(() => {
+    // This effect reacts to changes in user state.
     if (!isUserLoading && user) {
       router.push('/dashboard');
     }
@@ -43,6 +49,7 @@ export default function LoginPage() {
     setIsSigningIn(true);
     try {
       await signInWithGoogle(auth);
+      // Redirect will happen, so no need to set isSigningIn back to false here.
     } catch (error) {
       console.error('Google Sign-In Error:', error);
       setIsSigningIn(false);
@@ -53,13 +60,16 @@ export default function LoginPage() {
     setIsSigningIn(true);
     try {
       await signInWithGitHub(auth);
+      // Redirect will happen.
     } catch (error) {
       console.error('GitHub Sign-In Error:', error);
       setIsSigningIn(false);
     }
   };
   
-  if (isUserLoading || user || isSigningIn) {
+  // Show a loader if we are in the process of signing in, or if the initial user state is still loading.
+  // Also, keep showing loader if user object is present, as we are about to redirect.
+  if (isUserLoading || isSigningIn || user) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <Loader2 className="h-16 w-16 animate-spin" />
