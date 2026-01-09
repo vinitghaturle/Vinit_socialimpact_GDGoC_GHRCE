@@ -1,0 +1,457 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the Micro-Gig Path application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "firebaseUid": {
+          "type": "string",
+          "description": "The Firebase Authentication UID for the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address.",
+          "format": "email"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "The user's display name."
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "URL of the user's profile picture, if available.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "firebaseUid",
+        "email"
+      ]
+    },
+    "CareerProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CareerProfile",
+      "type": "object",
+      "description": "Represents a user's career profile, capturing their background, skills, and constraints.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the CareerProfile entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:1 CareerProfile)"
+        },
+        "whoAreYou": {
+          "type": "string",
+          "description": "The user's self-identified category (Student, Fresher, Career Switcher)."
+        },
+        "targetRoles": {
+          "type": "array",
+          "description": "List of target roles selected by the user.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "educationDegree": {
+          "type": "string",
+          "description": "The user's highest degree."
+        },
+        "educationStream": {
+          "type": "string",
+          "description": "The user's field of study."
+        },
+        "graduationYear": {
+          "type": "number",
+          "description": "The user's graduation year."
+        },
+        "hoursPerWeek": {
+          "type": "number",
+          "description": "The number of hours per week the user is willing to dedicate."
+        },
+        "preferredTechStack": {
+          "type": "array",
+          "description": "List of preferred technologies selected by the user.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "primaryGoal": {
+          "type": "string",
+          "description": "The user's primary goal (Job readiness, Portfolio, Open-source credibility)."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "whoAreYou",
+        "targetRoles"
+      ]
+    },
+    "Skill": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Skill",
+      "type": "object",
+      "description": "Represents a skill and the user's proficiency level.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Skill entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the skill."
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "UserSkill": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserSkill",
+      "type": "object",
+      "description": "Represents a user's skill proficiency.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserSkill entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N UserSkill)"
+        },
+        "skillId": {
+          "type": "string",
+          "description": "Reference to Skill. (Relationship: Skill 1:N UserSkill)"
+        },
+        "proficiency": {
+          "type": "string",
+          "description": "The user's proficiency level for the skill (Never used, Academic only, Small projects, Production experience)."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "skillId",
+        "proficiency"
+      ]
+    },
+    "Project": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Project",
+      "type": "object",
+      "description": "Represents an open-source project from GitHub.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Project entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the project."
+        },
+        "githubUrl": {
+          "type": "string",
+          "description": "URL of the project's GitHub repository.",
+          "format": "uri"
+        },
+        "techStack": {
+          "type": "array",
+          "description": "List of technologies used in the project.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "difficulty": {
+          "type": "string",
+          "description": "Difficulty level of the project."
+        },
+        "matchReason": {
+          "type": "string",
+          "description": "Reason why the project matches a user's profile."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "githubUrl"
+      ]
+    },
+    "MicroGig": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "MicroGig",
+      "type": "object",
+      "description": "Represents a micro-gig task within a project.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the MicroGig entity."
+        },
+        "projectId": {
+          "type": "string",
+          "description": "Reference to Project. (Relationship: Project 1:N MicroGig)"
+        },
+        "taskId": {
+          "type": "string",
+          "description": "The id of the related issue or PR."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the micro-gig task."
+        },
+        "difficulty": {
+          "type": "string",
+          "description": "Difficulty level of the micro-gig."
+        },
+        "estimatedTime": {
+          "type": "number",
+          "description": "Estimated time (in hours) to complete the micro-gig."
+        },
+        "requiredDeliverable": {
+          "type": "string",
+          "description": "Description of the required deliverable (e.g., PR link)."
+        }
+      },
+      "required": [
+        "id",
+        "projectId",
+        "title",
+        "difficulty",
+        "estimatedTime",
+        "requiredDeliverable"
+      ]
+    },
+    "Submission": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Submission",
+      "type": "object",
+      "description": "Represents a user's submission for a micro-gig.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Submission entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Submission)"
+        },
+        "microGigId": {
+          "type": "string",
+          "description": "Reference to MicroGig. (Relationship: MicroGig 1:N Submission)"
+        },
+        "githubPrLink": {
+          "type": "string",
+          "description": "Link to the GitHub Pull Request.",
+          "format": "uri"
+        },
+        "commitHash": {
+          "type": "string",
+          "description": "Hash of the commit submitted."
+        },
+        "explanation": {
+          "type": "string",
+          "description": "Short explanation of the work done."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the submission (Pending review, Approved, Changes requested, Rejected)."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "microGigId",
+        "githubPrLink",
+        "commitHash",
+        "explanation"
+      ]
+    },
+    "ResumeEntry": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ResumeEntry",
+      "type": "object",
+      "description": "Represents an entry in the user's auto-generated resume.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ResumeEntry entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N ResumeEntry)"
+        },
+        "submissionId": {
+          "type": "string",
+          "description": "Reference to Submission. (Relationship: Submission 1:1 ResumeEntry)"
+        },
+        "bulletPoint": {
+          "type": "string",
+          "description": "The resume bullet point generated from the submission."
+        },
+        "githubPrLink": {
+          "type": "string",
+          "description": "Link to the GitHub Pull Request associated with this entry.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "submissionId",
+        "bulletPoint"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profile information. The userId parameter corresponds to the Firebase Auth UID. No denormalization needed as this is the root of the user's data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The Firebase Auth UID of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/careerProfiles/{careerProfileId}",
+        "definition": {
+          "entityName": "CareerProfile",
+          "schema": {
+            "$ref": "#/backend/entities/CareerProfile"
+          },
+          "description": "Stores the career profile created by the user. The userId parameter ensures path-based ownership. The careerProfileId is a unique identifier for the profile. No denormalization is needed.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The Firebase Auth UID of the user."
+            },
+            {
+              "name": "careerProfileId",
+              "description": "Unique identifier for the user's career profile."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/skills/{skillId}",
+        "definition": {
+          "entityName": "UserSkill",
+          "schema": {
+            "$ref": "#/backend/entities/UserSkill"
+          },
+          "description": "Stores the user's proficiency for each skill. The userId parameter ensures path-based ownership. The skillId identifies the specific skill.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The Firebase Auth UID of the user."
+            },
+            {
+              "name": "skillId",
+              "description": "Unique identifier for the skill."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/projects/{projectId}",
+        "definition": {
+          "entityName": "Project",
+          "schema": {
+            "$ref": "#/backend/entities/Project"
+          },
+          "description": "Stores information about open-source projects. Projects are global and not owned by users, so no userId is included in the path.",
+          "params": [
+            {
+              "name": "projectId",
+              "description": "Unique identifier for the project."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/projects/{projectId}/microGigs/{microGigId}",
+        "definition": {
+          "entityName": "MicroGig",
+          "schema": {
+            "$ref": "#/backend/entities/MicroGig"
+          },
+          "description": "Stores information about micro-gigs associated with a specific project. The projectId links the micro-gig to the project.  No user id is in the path. It's assumed all gigs for a project are public.",
+          "params": [
+            {
+              "name": "projectId",
+              "description": "Unique identifier for the project."
+            },
+            {
+              "name": "microGigId",
+              "description": "Unique identifier for the micro-gig."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/submissions/{submissionId}",
+        "definition": {
+          "entityName": "Submission",
+          "schema": {
+            "$ref": "#/backend/entities/Submission"
+          },
+          "description": "Stores user submissions for micro-gigs. The userId parameter ensures path-based ownership. submissionId is the unique ID. The submission document contains a microGigId to the microgig to which the user is attempting to contribute.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The Firebase Auth UID of the user."
+            },
+            {
+              "name": "submissionId",
+              "description": "Unique identifier for the submission."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/resumeEntries/{resumeEntryId}",
+        "definition": {
+          "entityName": "ResumeEntry",
+          "schema": {
+            "$ref": "#/backend/entities/ResumeEntry"
+          },
+          "description": "Stores resume entries generated from verified micro-gig submissions. The userId parameter ensures path-based ownership. resumeEntryId is the unique ID.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The Firebase Auth UID of the user."
+            },
+            {
+              "name": "resumeEntryId",
+              "description": "Unique identifier for the resume entry."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to provide a secure, scalable, and debuggable data model for the Micro-Gig Path application. The design prioritizes authorization independence by denormalizing authorization data and leverages structural segregation to ensure homogeneous security postures within collections. The use of path-based ownership and membership maps facilitates simple and robust security rules. Specifically, the `/users/{userId}` hierarchy creates a clear ownership model, while denormalizing authorization context avoids the need for complex `get()` calls in security rules.\n\nThe structure supports required QAPs (Rules are not Filters) by segregating data based on access requirements. User-specific data is stored under `/users/{userId}`, ensuring that listing operations can be secured using simple ownership checks. Collaborative data, if needed in the future, can leverage the membership map pattern within project or micro-gig documents (denormalized for authorization independence)."
+  }
+}
