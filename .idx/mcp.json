@@ -1,11 +1,11 @@
 {
   "mcpServers": {
     "firebase": {
-      "command": "npx",
+      "command": "firebase",
       "args": [
-        "-y",
-        "firebase-tools@latest",
         "experimental:mcp",
+        "--dir",
+        "/absolute/path/to/your/project",
         "--only",
         "auth,firestore"
       ]

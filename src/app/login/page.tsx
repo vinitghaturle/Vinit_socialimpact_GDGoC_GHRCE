@@ -23,7 +23,7 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (!isUserLoading && user) {
-      router.push('/onboarding');
+      router.push('/dashboard');
     }
   }, [user, isUserLoading, router]);
 
