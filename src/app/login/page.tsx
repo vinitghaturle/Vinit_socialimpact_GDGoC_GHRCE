@@ -88,7 +88,7 @@ export default function LoginPage() {
               Sign in with Google
             </Button>
             <Button variant="outline" className="w-full" onClick={handleGitHubSignIn}>
-              <Github />
+              <Github className="mr-2 h-4 w-4" />
               Sign in with GitHub
             </Button>
           </div>

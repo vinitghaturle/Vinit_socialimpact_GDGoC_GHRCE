@@ -1,8 +1,9 @@
 export const firebaseConfig = {
-  "projectId": "studio-3458744409-f5286",
-  "appId": "1:248005834120:web:69826d971c723baa06363d",
-  "apiKey": "AIzaSyAEhOkQ_jTUIyMiUAgbV71Aho7l_B_uJBY",
-  "authDomain": "studio-3458744409-f5286.firebaseapp.com",
-  "measurementId": "",
-  "messagingSenderId": "248005834120"
+  apiKey: "AIzaSyC58bClmFXvvfDVs4--P5VYAsjS-hollRU",
+  authDomain: "techsprint-16263.firebaseapp.com",
+  projectId: "techsprint-16263",
+  storageBucket: "techsprint-16263.firebasestorage.app",
+  messagingSenderId: "373728144088",
+  appId: "1:373728144088:web:ef95c315ebc636d72905ad",
+  measurementId: "G-35JT98824H"
 };
