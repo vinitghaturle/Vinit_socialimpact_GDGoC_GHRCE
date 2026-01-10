@@ -6,7 +6,7 @@ import { H1, H2, H3, Body, BodyLarge } from '../components/design/Typography'
 import Button from '../components/design/Button'
 import Card, { CardHeader, CardTitle, CardContent } from '../components/design/Card'
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080'
+const API_URL = import.meta.env.VITE_API_URL 
 
 export default function Recommendations() {
   const { user } = useAuth()
