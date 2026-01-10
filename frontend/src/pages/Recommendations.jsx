@@ -28,7 +28,12 @@ export default function Recommendations() {
   const fetchRecommendations = async () => {
     try {
       setLoading(true)
-      const response = await fetch(`${API_URL}/api/recommendations/${user.id}`)
+      const response = await fetch(`${API_BASE}/api/recommendations/${id}`, {
+  headers: {
+    Authorization: `Bearer ${token}`,
+    "Content-Type": "application/json"
+  }
+});
       
       if (!response.ok) {
         throw new Error('Failed to fetch recommendations')
