@@ -40,7 +40,7 @@ export function AuthProvider({ children }) {
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: `${window.location.origin}/onboarding`,
+        redirectTo: "https://techsprint101.netlify.app/onboarding",
       },
     })
     return { data, error }
@@ -50,7 +50,7 @@ export function AuthProvider({ children }) {
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'github',
       options: {
-        redirectTo: `${window.location.origin}/dashboard`,
+        redirectTo: "https://techsprint101.netlify.app/onboarding",
         scopes: 'read:user repo read:org',
       },
     })
