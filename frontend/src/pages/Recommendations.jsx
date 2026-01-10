@@ -7,6 +7,7 @@ import Button from '../components/design/Button'
 import Card, { CardHeader, CardTitle, CardContent } from '../components/design/Card'
 
 const API_URL = import.meta.env.VITE_API_URL 
+console.log("API BASE:", import.meta.env.VITE_API_BASE_URL);
 
 export default function Recommendations() {
   const { user } = useAuth()
